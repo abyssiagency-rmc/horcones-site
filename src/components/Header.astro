@@ -3,10 +3,6 @@ const nav = [
   { label: "El Club", href: "/club" },
   { label: "Equipos", href: "/equipos", children: [
     ["Primer Equipo", "/equipos#primer-equipo"],
-    ["Intermedia", "/equipos#intermedia"],
-    ["Femenina", "/equipos#femenina"],
-    ["Juveniles", "/equipos#juveniles"],
-    ["Infantiles", "/equipos#infantiles"],
   ] },
   { label: "Partidos", href: "/partidos", children: [
     ["Calendario", "/partidos#calendario"],
@@ -81,7 +77,6 @@ const nav = [
       ))}
       <a href="/noticias">Noticias</a>
       <a href="/tienda">Tienda</a>
-      <a href="/tickets">Tickets</a>
     </nav>
   </div>
 
@@ -89,18 +84,44 @@ const nav = [
 </header>
 
 <script>
+  const cerrarMenus = (excepto?: Element): void => {
+    document.querySelectorAll<HTMLElement>(".nav-dropdown[open]").forEach((item) => {
+      if (item !== excepto) item.removeAttribute("open");
+    });
+  };
+
   document.querySelectorAll<HTMLElement>(".nav-dropdown").forEach((item) => {
     let closeTimer = 0;
     item.addEventListener("pointerenter", () => {
       window.clearTimeout(closeTimer);
+      cerrarMenus(item);
       item.setAttribute("open", "");
+      item.dataset.hoverOpen = "1";
     });
     item.addEventListener("pointerleave", () => {
-      closeTimer = window.setTimeout(() => item.removeAttribute("open"), 140);
+      closeTimer = window.setTimeout(() => {
+        item.removeAttribute("open");
+        delete item.dataset.hoverOpen;
+      }, 180);
+    });
+    const summary = item.querySelector("summary");
+    summary?.addEventListener("click", (event) => {
+      // Si el menú ya se abrió por hover, el primer clic no debe cerrarlo.
+      if (item.dataset.hoverOpen === "1") {
+        event.preventDefault();
+        delete item.dataset.hoverOpen;
+      }
     });
     item.addEventListener("focusin", () => item.setAttribute("open", ""));
     item.addEventListener("focusout", (event) => {
       if (!item.contains(event.relatedTarget as Node)) item.removeAttribute("open");
     });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target as Element).closest(".nav-dropdown")) cerrarMenus();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") cerrarMenus();
   });
 </script>

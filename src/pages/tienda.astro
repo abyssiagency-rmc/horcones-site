@@ -18,7 +18,7 @@ import { products } from "../data/products";
   <section class="shop-page-products" id="productos" aria-labelledby="products-title">
     <div class="section-wrap">
       <div class="shop-page-heading">
-        <h2 id="products-title">Tres prendas, una identidad.</h2>
+        <h2 id="products-title">Indumentaria y objetos del club.</h2>
         <span class="shop-page-status">Venta online próximamente</span>
       </div>
 
@@ -32,10 +32,13 @@ import { products } from "../data/products";
               <p class="shop-category">{producto.categoria}</p>
               <h3>{producto.nombre}</h3>
               <p class="product-detail-price">{producto.precio}</p>
+              <p class="product-detail-meta">SKU {producto.sku} · {producto.stock > 0 ? `${producto.stock} disponibles` : "Agotado"}</p>
               <p class="product-detail-description">{producto.descripcion}</p>
-              <p class="product-detail-sizes">
-                <span>Tallas</span> {producto.tallas.join(" · ")}
-              </p>
+              {producto.tallas && (
+                <p class="product-detail-sizes">
+                  <span>Tallas</span> {producto.tallas.join(" · ")}
+                </p>
+              )}
               <a class="btn btn-primary" href={`mailto:contacto@horconesrc.cl?subject=Consulta%20${encodeURIComponent(producto.nombre)}`}>
                 Consultar disponibilidad
               </a>
