@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+<rect width="800" height="800" fill="#f4f1eb"/>
+<circle cx="400" cy="255" r="62" fill="none" stroke="#a80f2c" stroke-width="18"/>
+<path d="M400 320v95" stroke="#a80f2c" stroke-width="12"/>
+<path d="M280 420h240l-30 210H310l-30-210Z" fill="#cf1739"/>
+<path d="M330 420c0 50 30 80 70 80s70-30 70-80" fill="none" stroke="#fff" stroke-width="12"/>
+<path d="M360 495h80M400 465v60" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<text x="400" y="725" text-anchor="middle" font-family="Arial" font-size="28" fill="#777">HORCONES RC</text>
+</svg>
