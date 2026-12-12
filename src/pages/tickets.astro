@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { ticketEvents } from "../data/tickets";
+---
+
+<Layout title="Tickets · Horcones RC" description="Próximamente, entradas para los partidos y eventos de Horcones RC.">
+  <section class="tickets-hero">
+    <div class="section-wrap tickets-hero-grid">
+      <div>
+        <p class="section-kicker">Tickets</p>
+        <h1>La cancha<br />se vive distinto.</h1>
+        <p class="tickets-intro">
+          Estamos preparando la venta de entradas para los partidos y eventos del club.
+          Esta es una vista de diseño con datos de ejemplo.
+        </p>
+        <span class="tickets-status">Venta próximamente</span>
+      </div>
+      <div class="tickets-stamp" aria-hidden="true">
+        <span>H</span>
+        <small>Rugby<br />Club</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="tickets-section">
+    <div class="section-wrap">
+      <header class="tickets-head">
+        <div>
+          <p class="section-kicker">Próximo en casa</p>
+          <h2>Reserva la fecha.</h2>
+        </div>
+        <p class="tickets-head-note">Sin pago online todavía. Los precios y la disponibilidad son de ejemplo.</p>
+      </header>
+
+      {ticketEvents.map((evento, index) => (
+        <article class:list={["ticket-event", index === 0 && "ticket-event--feature"]}>
+          <div class="ticket-event-main">
+            <p class="ticket-competition">{evento.competencia} · {evento.condicion}</p>
+            <div class="ticket-match">
+              <div><span>Local</span><h3>{evento.local}</h3></div>
+              <span class="ticket-vs">VS</span>
+              <div><span>Visitante</span><h3>{evento.visita}</h3></div>
+            </div>
+            <p class="ticket-meta">{evento.fecha} · {evento.hora} · {evento.sede}</p>
+          </div>
+          <div class="ticket-tiers">
+            {evento.tiers.map((tier) => (
+              <div class:list={["ticket-tier", !tier.disponible && "is-soldout"]}>
+                <div><strong>{tier.nombre}</strong><span>{tier.descripcion}</span></div>
+                <b>{tier.disponible ? tier.precio : "Agotado"}</b>
+              </div>
+            ))}
+            <button class="btn ticket-cta" type="button" disabled>Venta próximamente</button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="tickets-how">
+    <div class="section-wrap">
+      <header class="tickets-head">
+        <div><p class="section-kicker">Cómo funcionará</p><h2>Simple y sin filas.</h2></div>
+      </header>
+      <div class="tickets-steps">
+        <article><span>01</span><h3>Elige tu partido</h3><p>Calendario y sede confirmados por el club.</p></article>
+        <article><span>02</span><h3>Selecciona tu entrada</h3><p>General, tribuna o palco según disponibilidad.</p></article>
+        <article><span>03</span><h3>Paga online</h3><p>La pasarela se habilitará cuando el club la confirme.</p></article>
+        <article><span>04</span><h3>Recibe tu ticket</h3><p>Acceso digital o retiro en cancha.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tickets-note">
+    <div class="section-wrap">
+      <p><strong>Vista de diseño.</strong> Los eventos, precios y disponibilidad son sintéticos. No hay venta de entradas en este momento.</p>
+      <a class="section-link" href="/partidos">Ver calendario de partidos <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Layout>
